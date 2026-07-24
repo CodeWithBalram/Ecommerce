@@ -1,5 +1,6 @@
 package com.ecom.productservice.entity;
 
+import com.ecom.productservice.config.IdGenerator;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -32,7 +33,12 @@ public class Product
         this.inStock=this.stockQuantity !=null && this.stockQuantity>0;
        if(createdAt==null)createdAt=LocalDateTime.now();
        updatedAt=LocalDateTime.now();
-}
+
+       if(this.productId==null)
+       {
+           this.productId="prod-"+String.format("%05"+ IdGenerator.getNextProductId());
+       }
+    }
 }
 
 

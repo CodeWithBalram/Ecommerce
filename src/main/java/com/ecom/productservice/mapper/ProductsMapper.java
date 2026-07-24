@@ -18,4 +18,17 @@ public static ProductResponseDto convertToDto(Product product)
    return productResponseDto;
 }
 
+public static Product toProductEntity(ProductResponseDto productResponseDto)
+{
+    Product product=new Product();
+    product.setProductId(productResponseDto.getProductId());
+    product.setName(productResponseDto.getName());
+    product.setDescription(productResponseDto.getDescription());
+    product.setPrice(productResponseDto.getPrice());
+    product.setStockQuantity(productResponseDto.getStockQuantity());
+    product.setInStock(productResponseDto.getInStock());
+    return product;
+}
+
+
 }
