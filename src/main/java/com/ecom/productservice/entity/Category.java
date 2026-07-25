@@ -15,7 +15,6 @@ import java.util.List;
 public class Category
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String categoryId;
     private String name;
     private String description;
@@ -27,7 +26,7 @@ public class Category
     {
         if(this.categoryId==null)
         {
-            this.categoryId="cat-"+String.format("%05", IdGenerator.getNextCategoryId());
+            this.categoryId="cat-"+String.format("%05d", IdGenerator.getNextCategoryId());
         }
 
     }

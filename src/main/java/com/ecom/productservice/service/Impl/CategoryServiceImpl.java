@@ -2,17 +2,16 @@ package com.ecom.productservice.service.Impl;
 
 import com.ecom.productservice.dto.CategoryRequestDto;
 import com.ecom.productservice.dto.CategoryResponseDto;
+import com.ecom.productservice.dto.ExtendedCategoryResponseDto;
 import com.ecom.productservice.entity.Category;
 import com.ecom.productservice.mapper.CategoryMapper;
 import com.ecom.productservice.repository.CategoryRepository;
 import com.ecom.productservice.service.CategoryService;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 @Service
-@AllArgsConstructor
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService
 {
@@ -35,7 +34,8 @@ public class CategoryServiceImpl implements CategoryService
     }
 
     @Override
-    public List<CategoryResponseDto> getAllCategories() {
+    public List<ExtendedCategoryResponseDto> getAllCategories() {
+        List<Category> categoryList=categoryRepository.findAll();
         return List.of();
     }
 

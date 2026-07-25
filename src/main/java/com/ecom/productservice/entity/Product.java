@@ -14,7 +14,6 @@ import java.time.LocalDateTime;
 public class Product
 {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String productId;
     private String name;
     private String description;
@@ -36,7 +35,7 @@ public class Product
 
        if(this.productId==null)
        {
-           this.productId="prod-"+String.format("%05"+ IdGenerator.getNextProductId());
+           this.productId="prod-"+String.format("%05d"+ IdGenerator.getNextProductId());
        }
     }
 }

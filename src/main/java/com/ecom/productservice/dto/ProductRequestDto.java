@@ -9,5 +9,5 @@ public class ProductRequestDto
     private String description;
     private Double price;
     private Integer stockQuantity;
-    private Long categoryId;
+    private String categoryId;
 }
