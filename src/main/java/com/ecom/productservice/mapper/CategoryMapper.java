@@ -10,7 +10,7 @@ public class CategoryMapper
         CategoryResponseDto categoryResponseDto=new CategoryResponseDto();
         categoryResponseDto.setCategoryId(category.getCategoryId());
         categoryResponseDto.setName(category.getName());
-        categoryResponseDto.setDescrition(category.getDescription());
+        categoryResponseDto.setDescription(category.getDescription());
         return categoryResponseDto;
     }
 
@@ -19,7 +19,7 @@ public class CategoryMapper
         Category category =new Category();
         category.setCategoryId(categoryResponseDto.getCategoryId());
         category.setName(categoryResponseDto.getName());
-        category.setDescription(categoryResponseDto.getDescrition());
+        category.setDescription(categoryResponseDto.getDescription());
         return category;
     }
 

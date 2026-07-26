@@ -5,11 +5,11 @@ import com.ecom.productservice.entity.Product;
 
 public class ProductsMapper
 {
-public static ProductResponseDto convertToDto(Product product)
+public static ProductResponseDto productResponseDto(Product product)
 {
    ProductResponseDto productResponseDto=new ProductResponseDto();
    productResponseDto.setProductId(product.getProductId());
-   productResponseDto.setProductId(product.getName());
+   productResponseDto.setName(product.getName());
    productResponseDto.setPrice(product.getPrice());
    productResponseDto.setDescription(product.getDescription());
    productResponseDto.setStockQuantity(product.getStockQuantity());

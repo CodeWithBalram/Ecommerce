@@ -11,4 +11,5 @@ public interface ProductService
     ProductResponseDto getProductById(String productId);
     List<ProductResponseDto> getAllProduct();
     ProductResponseDto updateStockQuantity(String productId,Integer stockQuantity);
+    String deleteProduct(String productId);
 }

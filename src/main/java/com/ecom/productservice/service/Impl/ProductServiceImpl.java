@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.ecom.productservice.mapper.ProductsMapper.convertToDto;
+import static com.ecom.productservice.mapper.ProductsMapper.productResponseDto;
 
 @Service
 @RequiredArgsConstructor
@@ -32,7 +32,7 @@ public class ProductServiceImpl implements ProductService
         product.setStockQuantity(productRequestDto.getStockQuantity());
         product.setCategory(category);
         Product saveProduct=productRepository.save(product);
-        return convertToDto(product);
+        return productResponseDto(saveProduct);
 
 
     }
@@ -42,13 +42,13 @@ public class ProductServiceImpl implements ProductService
     {
         Product product=productRepository.findById(productId)
                 .orElseThrow(()->new RuntimeException("product not found"));
-        return convertToDto(product);
+        return productResponseDto(product);
     }
 
     @Override
     public List<ProductResponseDto> getAllProduct() {
         return productRepository.findAll().stream()
-                .map(product -> convertToDto(product))
+                .map(product -> productResponseDto(product))
                 .toList();
 
     }
@@ -60,7 +60,15 @@ public class ProductServiceImpl implements ProductService
                 .orElseThrow(()->new RuntimeException("product not found"));
             product.setStockQuantity(stockQuantity);
                     productRepository.save(product);
-                    return convertToDto(product);
+                    return productResponseDto(product);
 
+    }
+
+    @Override
+    public String deleteProduct(String productId) {
+         Product product=productRepository.findById(productId)
+                 .orElseThrow(()->new RuntimeException("produc not found"));
+         productRepository.delete(product);
+         return "product"+productId+"deleted Successfully ";
     }
 }

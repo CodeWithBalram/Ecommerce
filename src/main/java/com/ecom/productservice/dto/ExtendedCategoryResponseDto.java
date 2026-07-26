@@ -1,14 +1,18 @@
 package com.ecom.productservice.dto;
 
-import java.util.List;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.List;
+@Getter
+@Setter
 public class ExtendedCategoryResponseDto extends CategoryResponseDto
 {
-    List<CategoryResponseDto> extendedCategories;
+    List<ProductResponseDto> products;
 
-    public ExtendedCategoryResponseDto(String categoryId,String name,String description,List<CategoryResponseDto> extendedCategories)
+    public ExtendedCategoryResponseDto(String categoryId,String name,String description,List<ProductResponseDto> products)
     {
         super(categoryId,name,description);
-        this.extendedCategories=extendedCategories;
+        this.products=products;
     }
 }

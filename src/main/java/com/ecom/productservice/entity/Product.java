@@ -27,6 +27,7 @@ public class Product
     @JoinColumn(name="category_id")
     private Category category;
 
+    @PrePersist
     public void updateStockStatus()
     {
         this.inStock=this.stockQuantity !=null && this.stockQuantity>0;
@@ -35,7 +36,7 @@ public class Product
 
        if(this.productId==null)
        {
-           this.productId="prod-"+String.format("%05d"+ IdGenerator.getNextProductId());
+           this.productId="prod-"+String.format("%05d", IdGenerator.getNextProductId());
        }
     }
 }
